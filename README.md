@@ -1,33 +1,100 @@
+
 # PTIN Directory Crawler
 
-A Python crawler that downloads IRS PTIN preparer data by state, cleans it, and exports it into structured MDX, JSON, and CSV datasets.
+██████╗ ████████╗██╗███╗   ██╗
+██╔══██╗╚══██╔══╝██║████╗  ██║
+██████╔╝   ██║   ██║██╔██╗ ██║
+██╔═══╝    ██║   ██║██║╚██╗██║
+██║        ██║   ██║██║ ╚████║
+╚═╝        ╚═╝   ╚═╝╚═╝  ╚═══╝
+
+Automated crawler for the **IRS PTIN Directory**.
+
+This tool downloads the official IRS PTIN preparer listings, cleans the dataset, 
+and exports it into structured formats suitable for:
+
+- search indexes
+- lead generation
+- data analysis
+- developer APIs
+- static site directories
 
 Source:
 https://www.irs.gov/tax-professionals/ptin-information-and-the-freedom-of-information-act
 
 
-## What This Tool Does
+## Architecture
 
-1. Crawls the IRS PTIN FOIA page
-2. Extracts all state CSV links
-3. Downloads the CSV datasets
-4. Cleans and normalizes the records
-5. Exports structured files
+IRS PTIN Page
+      │
+      ▼
+State CSV Links
+      │
+      ▼
+CSV Downloader
+      │
+      ▼
+Data Cleaning
+      │
+      ▼
+Structured Export
+      │
+ ┌─────────────┬─────────────┬─────────────┐
+ ▼             ▼             ▼
+MDX Files      JSON          CSV
+
+
+## Features
+
+- Crawls all **50 states + DC**
+- Downloads official IRS PTIN CSV datasets
+- Cleans inconsistent data formatting
+- Normalizes phone numbers and websites
+- Exports developer-friendly datasets
+
+
+## Output
+
+After running the crawler:
+
+output/
+├── alabama.mdx
+├── california.mdx
+├── new-york.mdx
+├── states.json
+├── all_preparers.json
+├── firms_deduped.csv
+└── index.mdx
+
+
+### MDX
+
+Each state exports a structured MDX dataset.
+
+Example:
+
+export const preparers = [
+  {
+    "fullName": "Edward Anderson Wills",
+    "profession": "CPA",
+    "phone": "(205) 251-1113",
+    "city": "Birmingham",
+    "state": "AL"
+  }
+]
 
 
 ## Setup
 
-Create virtual environment
+Create a virtual environment:
 
 python3 -m venv venv
 
-
-Activate it
+Activate it:
 
 source venv/bin/activate
 
-
-Install dependencies
+Install dependencies:
 
 pip install -r requirements.txt
 
@@ -37,26 +104,6 @@ pip install -r requirements.txt
 python src/ptin_to_mdx.py
 
 
-## Output
-
-Generated files will appear in:
-
-output/
-
-
-Example structure:
-
-output/
-alabama.mdx
-alabama.json
-california.mdx
-california.json
-states.json
-all_preparers.json
-firms_deduped.csv
-index.mdx
-
-
 ## Data Source
 
 IRS PTIN FOIA listing
@@ -64,13 +111,7 @@ IRS PTIN FOIA listing
 https://www.irs.gov/tax-professionals/ptin-information-and-the-freedom-of-information-act
 
 
-## Notes
-
-The IRS updates the dataset periodically.  
-The crawler always pulls the latest data from the official IRS source.
-
-
 ## License
 
-This project is for research and data processing purposes.  
+This project is for research and data processing purposes.
 All original data belongs to the IRS.
