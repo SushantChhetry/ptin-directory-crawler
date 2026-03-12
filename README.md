@@ -1,13 +1,13 @@
 
 # PTIN Directory Crawler
-
+```
 ██████╗ ████████╗██╗███╗   ██╗
 ██╔══██╗╚══██╔══╝██║████╗  ██║
 ██████╔╝   ██║   ██║██╔██╗ ██║
 ██╔═══╝    ██║   ██║██║╚██╗██║
 ██║        ██║   ██║██║ ╚████║
 ╚═╝        ╚═╝   ╚═╝╚═╝  ╚═══╝
-
+```
 Automated crawler for the **IRS PTIN Directory**.
 
 This tool downloads the official IRS PTIN preparer listings, cleans the dataset, 
@@ -24,7 +24,7 @@ https://www.irs.gov/tax-professionals/ptin-information-and-the-freedom-of-inform
 
 
 ## Architecture
-
+```
 IRS PTIN Page
       │
       ▼
@@ -42,7 +42,7 @@ Structured Export
  ┌─────────────┬─────────────┬─────────────┐
  ▼             ▼             ▼
 MDX Files      JSON          CSV
-
+```
 
 ## Features
 
@@ -56,7 +56,7 @@ MDX Files      JSON          CSV
 ## Output
 
 After running the crawler:
-
+```
 output/
 ├── alabama.mdx
 ├── california.mdx
@@ -65,14 +65,14 @@ output/
 ├── all_preparers.json
 ├── firms_deduped.csv
 └── index.mdx
-
+```
 
 ### MDX
 
 Each state exports a structured MDX dataset.
 
 Example:
-
+```
 export const preparers = [
   {
     "fullName": "Edward Anderson Wills",
@@ -82,27 +82,27 @@ export const preparers = [
     "state": "AL"
   }
 ]
-
+```
 
 ## Setup
 
 Create a virtual environment:
-
+```
 python3 -m venv venv
-
+```
 Activate it:
-
+```
 source venv/bin/activate
-
+```
 Install dependencies:
-
+```
 pip install -r requirements.txt
-
+```
 
 ## Run the crawler
-
+```
 python src/ptin_to_mdx.py
-
+```
 
 ## Data Source
 
